@@ -50,6 +50,7 @@ async function uploadImage(imageFile) {
     const { error } = await supabase.storage
       .from('images')
       .upload(fileName, buffer, {
+        cacheControl: '2678400',
         contentType: imageFile.type,
         upsert: false
       });

@@ -12,6 +12,8 @@ const nextConfig = {
     },
   },
   images: {
+    minimumCacheTTL: 2678400,
+    formats: ["image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -19,9 +21,23 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "*.supabase.co",
+        hostname: "gauzrktqyjnoktiwlxjn.supabase.co",
+        pathname: "/storage/v1/object/public/**",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*.(jpg|jpeg|png|webp|gif|svg|ico)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
   },
 };
 
